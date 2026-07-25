@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<!-- TASK 1 -->
+<section>
+  <h3>Task 1</h3>
+  <div id="task1Container"></div>
+  <pre id="task1Output"></pre>
+</section>
+
+<!-- TASK 2 -->
+<section>
+  <h3>Task 2</h3>
+  <div id="task2Container"></div>
+  <pre id="task2Output"></pre>
+</section>
+
+<!-- TASK 3 & 4 -->
+<section>
+  <h3>Task 3</h3>
+  <h3>Task 4</h3>
+  <button id="toggleBtn" aria-expanded="false" aria-controls="panel1">
+    Show Details
+  </button>
+  <div id="panel1" hidden>
+        Content in the panel 
+  </div>
+  <pre id="task34Output"></pre>
+</section>
+
+<!-- TASK 5 -->
+<section>
+  <h3>Task 5</h3>
+  <button id="closeBtn" aria-label="Close dialog">✕</button>
+  <pre id="task5Output"></pre>
+</section>
+
+<!-- TASK 6 -->
+<section>
+  <h3>Task 6</h3>
+  <label for="destinationInput">Destination</label>
+  <input type="text" id="destinationInput" name="destination" placeholder="e.g. Manali" />
+  <pre id="task6Output"></pre>
+</section>
+
+<script>
+  // ================= TASK 1 =================
+  const task1Container = document.getElementById("task1Container");
+
+  const nativeButton = document.createElement("button");
+  nativeButton.textContent = "Click Me";
+  task1Container.appendChild(nativeButton);
+
+  const plainDiv = document.createElement("div");
+  plainDiv.textContent = "I'm just a div";
+  task1Container.appendChild(plainDiv);
+
+  const task1Log = `Button tabIndex: ${nativeButton.tabIndex}
+Div tabIndex: ${plainDiv.tabIndex}`;
+  console.log(task1Log);
+  document.getElementById("task1Output").textContent = task1Log;
+
+  // ================= TASK 2 =================
+  const task2Container = document.getElementById("task2Container");
+
+  const fakeButtonDiv = document.createElement("div");
+  fakeButtonDiv.textContent = "I'm a div acting as a button";
+  task2Container.appendChild(fakeButtonDiv);
+
+  fakeButtonDiv.setAttribute("role", "button");
+  fakeButtonDiv.setAttribute("tabindex", "0");
+
+  const task2Log = `Div role: ${fakeButtonDiv.getAttribute("role")}
+Div tabindex: ${fakeButtonDiv.getAttribute("tabindex")}`;
+  console.log(task2Log);
+  document.getElementById("task2Output").textContent = task2Log;
+
+  // ================= TASK 3 =================
+  const toggleBtn = document.getElementById("toggleBtn");
+  const panel = document.getElementById("panel1");
+
+  const task3Log = `aria-expanded: ${toggleBtn.getAttribute("aria-expanded")}
+aria-controls: ${toggleBtn.getAttribute("aria-controls")}`;
+  console.log(task3Log);
+  document.getElementById("task34Output").textContent = task3Log;
+
+  // ================= TASK 4 =================
+  toggleBtn.addEventListener("click", () => {
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+
+    // Flip the state
+    toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+
+    // Sync visibility with state
+    panel.hidden = isExpanded;
+
+    const stateLog = `[Task 4] Clicked -> aria-expanded is now: ${toggleBtn.getAttribute("aria-expanded")}, panel hidden: ${panel.hidden}`;
+    console.log(stateLog);
+    document.getElementById("task34Output").textContent =
+      `aria-expanded: ${toggleBtn.getAttribute("aria-expanded")}\naria-controls: ${toggleBtn.getAttribute("aria-controls")}\npanel.hidden: ${panel.hidden}`;
+  });
+
+  // ================= TASK 5 =================
+  const closeBtn = document.getElementById("closeBtn");
+
+  const task5Log = `aria-label (attribute): ${closeBtn.getAttribute("aria-label")}
+ariaLabel (property): ${closeBtn.ariaLabel}`;
+  console.log(task5Log);
+  document.getElementById("task5Output").textContent = task5Log;
+
+  // ================= TASK 6 =================
+  const label = document.querySelector('label[for="destinationInput"]');
+  const input = document.getElementById("destinationInput");
+
+  const isAssociated = label.getAttribute("for") === input.id;
+  const controlMatches = label.control === input;
+
+  const task6Log = `label 'for': ${label.getAttribute("for")}
+input 'id': ${input.id}
+Correctly associated (string match)? ${isAssociated}
+label.control === input (native check)? ${controlMatches}`;
+  console.log(task6Log);
+  document.getElementById("task6Output").textContent = task6Log;
+</script>
+
+</body>
+</html>
